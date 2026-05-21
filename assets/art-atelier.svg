@@ -1,0 +1,31 @@
+<svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Парфюмерная мастерская">
+  <defs>
+    <linearGradient id="a1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3a38"/>
+      <stop offset="1" stop-color="#1a1a19"/>
+    </linearGradient>
+  </defs>
+
+  <!-- organic frame blob -->
+  <path fill="url(#a1)"
+    d="M280 40c108-8 214 58 234 168 20 110-44 226-148 268-104 42-242 12-300-86C8 292 26 158 116 92 178 46 172 48 280 40Z"/>
+
+  <!-- inner line art: three vessels -->
+  <g fill="none" stroke="#cbb78f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M210 224c-22 0-38 14-42 44-4 30-4 70 4 100 8 28 22 44 38 44s30-16 38-44c8-30 8-70 4-100-4-30-20-44-42-44Z"/>
+    <path d="M205 206h10v18h-10z"/>
+    <path d="M168 360c20 12 64 12 84 0" stroke-width="2"/>
+
+    <path d="M340 250c-16 0-28 12-32 36-4 24-2 58 4 82 6 22 18 34 30 34s24-12 30-34c6-24 8-58 4-82-4-24-20-36-36-36Z"/>
+    <path d="M337 236h8v14h-8z"/>
+    <path d="M312 350c14 10 46 10 60 0" stroke-width="1.8"/>
+  </g>
+
+  <!-- drifting dots -->
+  <g fill="#cbb78f">
+    <circle cx="150" cy="170" r="4"/>
+    <circle cx="400" cy="160" r="3"/>
+    <circle cx="430" cy="230" r="3.6"/>
+    <circle cx="120" cy="270" r="3"/>
+  </g>
+</svg>

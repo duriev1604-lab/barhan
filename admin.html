@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARHAN — Панель управления</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/admin.css" />
+</head>
+<body>
+
+  <!-- ===== Экран входа ===== -->
+  <div class="login-screen" id="login-screen">
+    <div class="login-card">
+      <a href="/" class="login-logo">BARHAN</a>
+      <p class="login-sub">Панель управления магазином</p>
+      <form id="login-form" autocomplete="off">
+        <label>Логин
+          <input name="login" type="text" autocomplete="off" required />
+        </label>
+        <label>Пароль
+          <input name="password" type="password" autocomplete="off" required />
+        </label>
+        <p class="login-error" id="login-error" hidden></p>
+        <button type="submit" class="btn btn-dark btn-block">Войти</button>
+      </form>
+      <a href="/" class="login-back">← Вернуться в магазин</a>
+    </div>
+  </div>
+
+  <!-- ===== Панель ===== -->
+  <div class="app" id="app" hidden>
+    <aside class="sidebar">
+      <a href="/" class="side-logo">BARHAN</a>
+      <span class="side-tag">Админ-панель</span>
+      <nav class="side-nav">
+        <button class="side-link active" data-tab="dashboard">Сводка</button>
+        <button class="side-link" data-tab="products">Товары</button>
+        <button class="side-link" data-tab="orders">Заявки</button>
+        <button class="side-link" data-tab="settings">Настройки</button>
+      </nav>
+      <div class="side-foot">
+        <span id="admin-login-name"></span>
+        <button id="logout-btn" class="side-logout">Выйти</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <button class="mobile-side-toggle" id="mobile-side-toggle">☰ Меню</button>
+
+      <!-- ---- Сводка ---- -->
+      <section class="tab" id="tab-dashboard">
+        <h1 class="page-title">Сводка</h1>
+        <div class="stat-grid" id="stat-grid"></div>
+        <h2 class="block-title">Последние заявки</h2>
+        <div class="table-wrap" id="recent-orders"></div>
+      </section>
+
+      <!-- ---- Товары ---- -->
+      <section class="tab" id="tab-products" hidden>
+        <div class="page-head">
+          <h1 class="page-title">Товары</h1>
+          <button class="btn btn-dark" id="add-product-btn">+ Добавить товар</button>
+        </div>
+        <div class="table-wrap" id="products-table"></div>
+      </section>
+
+      <!-- ---- Заявки ---- -->
+      <section class="tab" id="tab-orders" hidden>
+        <div class="page-head">
+          <h1 class="page-title">Заявки</h1>
+          <select id="order-filter" class="select">
+            <option value="">Все статусы</option>
+            <option value="new">Новые</option>
+            <option value="processing">В обработке</option>
+            <option value="shipped">Отправленные</option>
+            <option value="completed">Выполненные</option>
+            <option value="cancelled">Отменённые</option>
+          </select>
+        </div>
+        <div class="orders-list" id="orders-list"></div>
+      </section>
+
+      <!-- ---- Настройки ---- -->
+      <section class="tab" id="tab-settings" hidden>
+        <h1 class="page-title">Настройки</h1>
+        <div class="settings-card">
+          <h2 class="block-title">Смена пароля</h2>
+          <form id="password-form" class="settings-form">
+            <label>Текущий пароль
+              <input name="current" type="password" required />
+            </label>
+            <label>Новый пароль
+              <input name="next" type="password" minlength="5" required />
+            </label>
+            <p class="form-msg" id="password-msg" hidden></p>
+            <button type="submit" class="btn btn-dark">Сохранить</button>
+          </form>
+        </div>
+        <div class="settings-card">
+          <h2 class="block-title">Справка</h2>
+          <p class="help-text">
+            Товары, добавленные здесь, сразу появляются в магазине.
+            Заявки приходят при оформлении заказа покупателем — меняйте их статус
+            по мере обработки. Сумма заявки рассчитывается сервером по актуальным ценам.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== Модальное окно товара ===== -->
+  <div class="modal" id="product-modal">
+    <div class="modal-box">
+      <button class="modal-close" data-close>&times;</button>
+      <h2 class="modal-title" id="product-modal-title">Новый товар</h2>
+      <form id="product-form" class="modal-form">
+        <input type="hidden" name="id" />
+        <label>Название *
+          <input name="name" type="text" required />
+        </label>
+        <div class="form-row">
+          <label>Цена, ₽ *
+            <input name="price" type="number" min="1" required />
+          </label>
+          <label>Старая цена, ₽
+            <input name="old_price" type="number" min="0" placeholder="для скидки" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Категория *
+            <select name="category" id="product-category" required></select>
+          </label>
+          <label>На складе, шт.
+            <input name="stock" type="number" min="0" value="0" />
+          </label>
+        </div>
+        <label>Описание
+          <textarea name="description" rows="3"></textarea>
+        </label>
+        <label>Изображение
+          <input name="image" type="file" accept="image/*" />
+        </label>
+        <div class="img-preview" id="img-preview" hidden>
+          <img id="img-preview-el" alt="" />
+        </div>
+        <p class="form-msg" id="product-msg" hidden></p>
+        <button type="submit" class="btn btn-dark btn-block">Сохранить товар</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Подтверждение удаления ===== -->
+  <div class="modal" id="confirm-modal">
+    <div class="modal-box confirm-box">
+      <h2 class="modal-title">Подтверждение</h2>
+      <p id="confirm-text" class="confirm-text"></p>
+      <div class="confirm-actions">
+        <button class="btn btn-light" data-close>Отмена</button>
+        <button class="btn btn-danger" id="confirm-ok">Удалить</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin.js"></script>
+</body>
+</html>

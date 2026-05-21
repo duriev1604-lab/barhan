@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARHAN — Парфюмерия как искусство</title>
+  <meta name="description" content="BARHAN — авторская парфюмерия: ароматы, флаконы, пробники, наборы. Доставка по России." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" />
+  <link rel="preload" as="image" href="/assets/art-bottle.svg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">BARHAN</a>
+      <nav class="desktop-nav">
+        <a href="#catalog" class="nav-link">Каталог</a>
+        <a href="#about" class="nav-link">О нас</a>
+        <a href="/contacts" class="nav-link">Контакты</a>
+        <a href="/legal" class="nav-link">Правовая информация</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-btn" id="cart-toggle" aria-label="Открыть корзину">
+          <svg class="cart-ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M5 7h15l-1.6 10.5a2 2 0 0 1-2 1.7H8.6a2 2 0 0 1-2-1.7L5 7Z"
+              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress"></div>
+  </header>
+
+  <div class="nav-overlay" id="nav-overlay"></div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню">
+    <a href="#catalog" class="m-link">Каталог</a>
+    <a href="#about" class="m-link">О нас</a>
+    <a href="/contacts" class="m-link">Контакты</a>
+    <a href="/legal" class="m-link">Правовая информация</a>
+    <a href="/admin" class="m-link m-link-muted">Вход для администратора</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--2" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="hero-eyebrow" data-reveal>Авторская парфюмерия · с 2014 года</p>
+        <h1 class="hero-title" data-reveal>Аромат<br />как <em>искусство</em><br />ручной работы</h1>
+        <p class="hero-text" data-reveal>
+          Древесные, цветочные и восточные композиции. Стойкие масляные ароматы,
+          флаконы ручной работы и пробные наборы для знакомства.
+        </p>
+        <div class="hero-actions" data-reveal>
+          <a href="#catalog" class="btn btn-primary">Смотреть каталог</a>
+          <a href="/contacts" class="btn btn-ghost">Связаться с нами</a>
+        </div>
+      </div>
+      <div class="hero-art" data-reveal>
+        <img src="/assets/art-bottle.svg" alt="Флакон авторского парфюма"
+          width="600" height="720" loading="eager" decoding="async" />
+      </div>
+    </div>
+    <div class="wave-divider" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0 64C240 8 480 8 720 48s480 80 720 24v48H0Z" fill="#ffffff"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <main class="container catalog-section" id="catalog">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="section-eyebrow">Коллекция</p>
+        <h2 class="section-title">Каталог ароматов</h2>
+      </div>
+      <input type="search" id="search" class="search-input" placeholder="Поиск по названию…" />
+    </div>
+
+    <div class="catalog-toolbar" data-reveal>
+      <div class="filter-chips" id="category-chips"><!-- категории --></div>
+      <select id="sort" class="sort-select">
+        <option value="new">Сначала новые</option>
+        <option value="price_asc">Цена: по возрастанию</option>
+        <option value="price_desc">Цена: по убыванию</option>
+      </select>
+    </div>
+
+    <div class="products-grid" id="products"><!-- товары --></div>
+    <div class="empty-state" id="empty-state" hidden>Товары не найдены</div>
+  </main>
+
+  <!-- Плавающая кнопка категорий (появляется при прокрутке) -->
+  <button class="cat-fab" id="cat-fab" aria-label="Категории">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <span>Категории</span>
+  </button>
+
+  <!-- Выезжающая панель выбора категорий -->
+  <div class="cat-panel-overlay" id="cat-panel-overlay"></div>
+  <aside class="cat-panel" id="cat-panel" aria-label="Выбор категории">
+    <div class="cat-panel-head">
+      <span>Категории</span>
+      <button class="cat-panel-close" id="cat-panel-close" aria-label="Закрыть">&times;</button>
+    </div>
+    <div class="cat-panel-list" id="cat-panel-list"><!-- категории --></div>
+  </aside>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-wave about-wave--top" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0 64C240 8 480 8 720 48s480 80 720 24v48H0Z" fill="#ffffff"/>
+      </svg>
+    </div>
+    <div class="container about-inner">
+      <div class="about-art" data-reveal>
+        <img src="/assets/art-atelier.svg" alt="Парфюмерная мастерская"
+          width="560" height="560" loading="lazy" decoding="async" />
+      </div>
+      <div class="about-copy">
+        <p class="section-eyebrow" data-reveal>О мастерской</p>
+        <h2 class="section-title" data-reveal>Мы создаём ароматы<br />вручную</h2>
+        <p class="about-text" data-reveal>
+          BARHAN — небольшая парфюмерная мастерская. Мы составляем ароматы из
+          качественных компонентов и наливаем их вручную. Каждый заказ
+          проверяется перед отправкой. Доставка по всей России.
+        </p>
+        <div class="about-grid">
+          <div class="about-cell" data-reveal><strong>10+ лет</strong><span>на рынке парфюмерии</span></div>
+          <div class="about-cell" data-reveal><strong>100%</strong><span>оригинальные компоненты</span></div>
+          <div class="about-cell" data-reveal><strong>1–3 дня</strong><span>обработка заказа</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-wave about-wave--bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0 64C240 8 480 8 720 48s480 80 720 24v48H0Z" fill="#14110d"/>
+      </svg>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">BARHAN</div>
+      <nav class="footer-nav">
+        <a href="#catalog">Каталог</a>
+        <a href="/contacts">Контакты</a>
+        <a href="/legal#privacy">Политика конфиденциальности</a>
+        <a href="/legal#offer">Публичная оферта</a>
+        <a href="/legal#consent">Согласие на обработку ПДн</a>
+        <a href="/admin">Администратор</a>
+      </nav>
+      <p class="footer-copy">© <span id="year"></span> BARHAN. ИП Барханов И. И. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Модальное окно товара ===== -->
+  <div class="modal" id="product-modal">
+    <div class="modal-box product-box">
+      <button class="modal-close" data-close>&times;</button>
+      <div class="product-modal-body">
+        <div class="product-modal-img">
+          <img id="pm-img" alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="product-modal-info">
+          <span class="product-cat" id="pm-cat"></span>
+          <h3 id="pm-name"></h3>
+          <div class="price-row">
+            <span class="price" id="pm-price"></span>
+            <span class="old-price" id="pm-old"></span>
+          </div>
+          <p class="pm-desc" id="pm-desc"></p>
+          <p class="pm-stock" id="pm-stock"></p>
+          <div class="qty-control">
+            <button type="button" id="pm-minus">−</button>
+            <span id="pm-qty">1</span>
+            <button type="button" id="pm-plus">+</button>
+          </div>
+          <button class="btn btn-primary btn-block" id="pm-add">Добавить в корзину</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Корзина ===== -->
+  <div class="modal" id="cart-modal">
+    <div class="modal-box cart-box">
+      <button class="modal-close" data-close>&times;</button>
+      <h3 class="modal-title">Корзина</h3>
+      <div id="cart-items"></div>
+      <div class="cart-summary" id="cart-summary">
+        <span>Итого</span>
+        <span id="cart-total">0 ₽</span>
+      </div>
+      <button class="btn btn-primary btn-block" id="to-checkout">Оформить заказ</button>
+    </div>
+  </div>
+
+  <!-- ===== Оформление заказа ===== -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal-box checkout-box">
+      <button class="modal-close" data-close>&times;</button>
+      <h3 class="modal-title">Оформление заказа</h3>
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <label>Имя и фамилия *
+          <input name="customer_name" type="text" required />
+        </label>
+        <label>Телефон *
+          <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required />
+        </label>
+        <label>E-mail
+          <input name="email" type="email" />
+        </label>
+        <label>Адрес доставки
+          <input name="address" type="text" placeholder="Город, улица, дом, квартира" />
+        </label>
+        <label>Комментарий
+          <textarea name="comment" rows="2"></textarea>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consent" required />
+          <span>
+            Я ознакомлен(а) и согласен(на) с
+            <a href="/legal#offer" target="_blank">публичной офертой</a>,
+            <a href="/legal#privacy" target="_blank">политикой конфиденциальности</a>
+            и даю
+            <a href="/legal#consent" target="_blank">согласие на обработку персональных данных</a>.
+          </span>
+        </label>
+        <div class="checkout-total">
+          К оплате: <strong id="checkout-total">0 ₽</strong>
+        </div>
+        <p class="form-error" id="checkout-error" hidden></p>
+        <button type="submit" class="btn btn-primary btn-block" id="checkout-submit">
+          Отправить заявку
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== Успех ===== -->
+  <div class="modal" id="success-modal">
+    <div class="modal-box success-box">
+      <div class="success-mark">✓</div>
+      <h3>Заявка принята</h3>
+      <p>Номер заявки: <strong id="success-order"></strong></p>
+      <p>Менеджер свяжется с вами по указанному телефону для подтверждения.</p>
+      <button class="btn btn-primary" data-close>Хорошо</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<svg viewBox="0 0 600 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Парфюмерная композиция">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9dcc4"/>
+      <stop offset="1" stop-color="#c2ad88"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#d8c7a4"/>
+      <stop offset="1" stop-color="#a8916c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.6">
+      <stop offset="0" stop-color="#fff8e9" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff8e9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- organic aura blobs -->
+  <path fill="url(#g1)" opacity="0.55"
+    d="M300 70c92-14 188 40 214 132 26 92-22 196-104 250-82 54-200 48-268-18-68-66-78-178-26-262C168 100 208 84 300 70Z"/>
+  <path fill="url(#g2)" opacity="0.4"
+    d="M318 150c70 6 138 70 144 150 6 80-46 168-126 196-80 28-178-2-216-78-38-76-14-180 50-232 64-52 78-42 148-36Z"/>
+  <circle cx="300" cy="330" r="210" fill="url(#glow)"/>
+
+  <!-- perfume bottle, line art -->
+  <g fill="none" stroke="#141414" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- cap -->
+    <rect x="266" y="118" width="68" height="74" rx="9"/>
+    <!-- neck -->
+    <path d="M280 192h40v34h-40z"/>
+    <!-- body, soft organic flask -->
+    <path d="M300 226c-58 0-104 30-118 96-10 46-12 116 6 178 16 56 56 92 112 92s96-36 112-92c18-62 16-132 6-178-14-66-60-96-118-96Z"/>
+    <!-- liquid line -->
+    <path d="M205 430c30 26 62 38 95 38s65-12 95-38" stroke-width="2.6"/>
+    <!-- label -->
+    <path d="M252 470h96" stroke-width="2.4"/>
+    <path d="M268 492h64" stroke-width="2.4"/>
+  </g>
+
+  <!-- drifting fragrance dots -->
+  <g fill="#141414">
+    <circle cx="392" cy="150" r="5"/>
+    <circle cx="430" cy="206" r="3.4"/>
+    <circle cx="170" cy="232" r="4.4"/>
+    <circle cx="138" cy="300" r="3"/>
+    <circle cx="452" cy="300" r="3.6"/>
+  </g>
+
+  <!-- script flourish -->
+  <path d="M196 614c40 22 168 22 208 0" fill="none" stroke="#141414"
+    stroke-width="2.2" stroke-linecap="round" opacity="0.7"/>
+</svg>

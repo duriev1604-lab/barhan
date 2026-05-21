@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARHAN — Контакты</title>
+  <meta name="description" content="Контакты парфюмерной мастерской BARHAN: телефон, e-mail, адрес, карта." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">BARHAN</a>
+      <nav class="desktop-nav">
+        <a href="/#catalog" class="nav-link">Каталог</a>
+        <a href="/#about" class="nav-link">О нас</a>
+        <a href="/contacts" class="nav-link">Контакты</a>
+        <a href="/legal" class="nav-link">Правовая информация</a>
+      </nav>
+      <div class="header-actions">
+        <a class="cart-btn" href="/" aria-label="Перейти в корзину">
+          <svg class="cart-ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M5 7h15l-1.6 10.5a2 2 0 0 1-2 1.7H8.6a2 2 0 0 1-2-1.7L5 7Z"
+              fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor"
+              stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </a>
+        <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scroll-progress"></div>
+  </header>
+
+  <div class="nav-overlay" id="nav-overlay"></div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Мобильное меню">
+    <a href="/#catalog" class="m-link">Каталог</a>
+    <a href="/#about" class="m-link">О нас</a>
+    <a href="/contacts" class="m-link">Контакты</a>
+    <a href="/legal" class="m-link">Правовая информация</a>
+    <a href="/admin" class="m-link m-link-muted">Вход для администратора</a>
+  </nav>
+
+  <main class="contacts-page">
+    <div class="container">
+      <div class="contacts-head" data-reveal>
+        <p class="section-eyebrow">Мы на связи</p>
+        <h1 class="section-title">Контакты</h1>
+        <p class="lead">
+          Ответим на вопросы об ароматах, доставке и наличии. Пишите и звоните —
+          мы на связи в рабочее время.
+        </p>
+      </div>
+
+      <div class="contacts-grid">
+        <div class="contacts-info" data-reveal>
+          <a class="contact-item" href="tel:+74950000000">
+            <span class="contact-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4c0 1-1 2-2 2A18 18 0 0 1 3 6c0-1 1-3 2-3z"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="contact-text">
+              <span class="contact-label">Телефон</span>
+              <span class="contact-value">+7 (495) 000-00-00</span>
+            </span>
+          </a>
+
+          <a class="contact-item" href="mailto:info@barhan.ru">
+            <span class="contact-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <rect x="3" y="5" width="18" height="14" rx="1.5"
+                  fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M3.5 6.5 12 13l8.5-6.5" fill="none"
+                  stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="contact-text">
+              <span class="contact-label">E-mail</span>
+              <span class="contact-value">info@barhan.ru</span>
+            </span>
+          </a>
+
+          <div class="contact-item contact-item--static">
+            <span class="contact-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"
+                  fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              </svg>
+            </span>
+            <span class="contact-text">
+              <span class="contact-label">Адрес</span>
+              <span class="contact-value">г. Москва, ул. Тверская, д. 1, офис 10</span>
+            </span>
+          </div>
+
+          <div class="contact-item contact-item--static">
+            <span class="contact-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M12 7v5l3.5 2" fill="none" stroke="currentColor"
+                  stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="contact-text">
+              <span class="contact-label">Режим работы</span>
+              <span class="contact-value">Пн–Пт 10:00–20:00 · Сб–Вс 11:00–18:00</span>
+            </span>
+          </div>
+
+          <a class="wa-btn" href="https://wa.me/79000000000" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 1.8c2.17 0 4.21.85 5.75 2.38a8.06 8.06 0 0 1 2.38 5.74c0 4.48-3.65 8.12-8.13 8.12a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.19-.31a8.05 8.05 0 0 1-1.26-4.31c0-4.48 3.65-8.12 8.13-8.12zm-4.5 4.32c-.21 0-.55.08-.84.39-.29.31-1.1 1.08-1.1 2.63 0 1.55 1.13 3.05 1.29 3.26.16.21 2.22 3.55 5.49 4.84 2.72 1.07 3.27.86 3.86.81.59-.05 1.91-.78 2.18-1.54.27-.76.27-1.41.19-1.54-.08-.13-.29-.21-.6-.37-.31-.16-1.91-.94-2.21-1.05-.29-.11-.5-.16-.71.16-.21.31-.82 1.04-1 1.25-.18.21-.37.24-.68.08-.31-.16-1.32-.49-2.51-1.55-.93-.83-1.56-1.85-1.74-2.16-.18-.31-.02-.48.13-.64.14-.14.31-.37.47-.55.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.55-.08-.16-.69-1.77-.97-2.42-.25-.59-.5-.51-.69-.52l-.59-.01z"/>
+            </svg>
+            <span>Написать в WhatsApp</span>
+          </a>
+          <p class="wa-note">
+            WhatsApp принадлежит корпорации Meta, признанной экстремистской
+            и запрещённой на территории Российской Федерации.
+          </p>
+        </div>
+
+        <div class="contacts-map" data-reveal>
+          <iframe
+            title="Карта — где мы находимся"
+            src="https://yandex.ru/map-widget/v1/?ll=37.611347%2C55.760241&z=16&pt=37.611347,55.760241,pm2rdm"
+            loading="lazy"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">BARHAN</div>
+      <nav class="footer-nav">
+        <a href="/#catalog">Каталог</a>
+        <a href="/contacts">Контакты</a>
+        <a href="/legal#privacy">Политика конфиденциальности</a>
+        <a href="/legal#offer">Публичная оферта</a>
+        <a href="/legal#consent">Согласие на обработку ПДн</a>
+        <a href="/admin">Администратор</a>
+      </nav>
+      <p class="footer-copy">© <span id="year"></span> BARHAN. ИП Барханов И. И. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      'use strict';
+      var $ = function (s) { return document.querySelector(s); };
+      $('#year').textContent = new Date().getFullYear();
+
+      // счётчик корзины из localStorage
+      try {
+        var cart = JSON.parse(localStorage.getItem('barhan_cart')) || [];
+        var count = cart.reduce(function (s, c) { return s + (c.qty || 0); }, 0);
+        var badge = $('#cart-count');
+        if (count > 0) { badge.textContent = count; badge.hidden = false; }
+      } catch (e) {}
+
+      // прогресс-бар прокрутки
+      var bar = $('#scroll-progress');
+      function onScroll() {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+      }
+      onScroll();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+
+      // мобильное меню
+      var burger = $('#burger'), mNav = $('#mobile-nav'), ov = $('#nav-overlay');
+      function setMenu(open) {
+        burger.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        mNav.classList.toggle('active', open);
+        ov.classList.toggle('active', open);
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+      burger.onclick = function () { setMenu(!mNav.classList.contains('active')); };
+      ov.onclick = function () { setMenu(false); };
+      document.querySelectorAll('#mobile-nav a').forEach(function (a) {
+        a.onclick = function () { setMenu(false); };
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') setMenu(false);
+      });
+
+      // анимации появления при прокрутке
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { en.target.classList.add('revealed'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+      } else {
+        document.querySelectorAll('[data-reveal]').forEach(function (el) {
+          el.classList.add('revealed');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

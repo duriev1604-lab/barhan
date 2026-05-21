@@ -1,0 +1,6 @@
+# Папка для загруженных изображений.
+# Запрещаем выполнение любых скриптов здесь — только отдача файлов.
+php_flag engine off
+<FilesMatch "\.(php|php3|php4|php5|php7|phtml|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
